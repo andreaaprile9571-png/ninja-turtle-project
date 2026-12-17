@@ -32,6 +32,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .ghost{background:transparent;border:1px solid var(--line)}
 input,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:80px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;min-width:0;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+label{min-width:0;max-width:100%}
 label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 .top{background:var(--blue);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 16px 26px}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
@@ -558,7 +561,7 @@ function vScheda(){
   <div class="prog"><i style="width:${Math.min(100,wk/p.weeks*100)}%"></i></div></div></div><div class="wrap">
  ${wk>p.weeks?`<div class="alert"><b>La scheda ha più di ${p.weeks} settimane.</b> Copia il riepilogo e incollalo a Claude chiedendo la scheda successiva: il nuovo piano verrà aggiunto all’app e lo storico resterà.</div>`:''}
  <div class="card"><h3>Rinnovo ogni 2 mesi</h3><p class="sm mut">Alla settimana ${p.weeks} copia il riepilogo dei tuoi progressi e chiedi a Claude la Fase 2: esercizi nuovi, range diversi, stesso storico.</p>
-  <div class="row"><button class="blu" data-copy>Copia riepilogo progressi</button><label class="grow" style="min-width:170px">Data di inizio scheda<input type="date" id="planStart" value="${esc(st||'')}"></label></div>
+  <div class="row"><button class="blu" data-copy>Copia riepilogo progressi</button><label style="flex:1 1 100%">Data di inizio scheda<input type="date" id="planStart" value="${esc(st||'')}"></label></div>
   ${ui.copyText!=null?`<textarea readonly style="margin-top:10px;min-height:160px">${esc(ui.copyText)}</textarea>`:''}</div>
  <h2>Organizzare la settimana</h2>
  <div class="card"><ul class="tips">
