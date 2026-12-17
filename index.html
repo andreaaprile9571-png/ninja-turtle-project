@@ -55,6 +55,7 @@ label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 .week .now{outline:2px solid #fff}
 .week .did{background:var(--acc);color:var(--onacc)}
 .week div b{min-height:20px}
+.week div span{display:block;white-space:nowrap;line-height:1.25}.week .dn{font-weight:600}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:800 17px Outfit,sans-serif;letter-spacing:.2px}
 .brand svg{width:40px;height:40px;flex:none}
 .day{display:flex;flex-direction:column;gap:8px}
@@ -409,7 +410,7 @@ function vOggi(){
   <p class="sm">${esc(p.name)}${wk?` · settimana ${Math.min(wk,99)} di ${p.weeks}`:''}</p>
   <h1>Oggi tocca il giorno ${nd}</h1><p>${esc(p.days[nd].name)} · ${p.days[nd].ex.length} esercizi</p>
   <div class="row" style="margin-top:16px"><button class="pri" data-start="${nd}">Inizia giorno ${nd}</button><span class="sm">Questa settimana: ${thisWeek} di 3 allenamenti</span></div>
-  <div class="week">${['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map((n,i)=>{const dd=new Date(ws);dd.setDate(ws.getDate()+i);const di=iso(dd),ls=[...new Set(Object.values(S.sessions).filter(x=>x.date===di).sort((a,b)=>a.start-b.start).map(x=>x.day))].join('');return `<div class="${i===dow?'now':''} ${ls?'did':''}" title="${ls?'Allenamento '+ls:''}"><b>${esc(ls)}</b>${n} ${dd.getDate()}</div>`}).join('')}</div>
+  <div class="week">${['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map((n,i)=>{const dd=new Date(ws);dd.setDate(ws.getDate()+i);const di=iso(dd),ls=[...new Set(Object.values(S.sessions).filter(x=>x.date===di).sort((a,b)=>a.start-b.start).map(x=>x.day))].join('');return `<div class="${i===dow?'now':''} ${ls?'did':''}" title="${ls?'Allenamento '+ls:''}"><b>${esc(ls)}</b><span>${n}</span><span class="dn">${dd.getDate()}</span></div>`}).join('')}</div>
  </div></div><div class="wrap">
  ${wk>p.weeks?`<div class="alert"><b>Sono passate ${wk-1} settimane: è ora di rinnovare la scheda.</b><div class="row" style="margin-top:8px"><button data-go="scheda">Vedi come</button></div></div>`:''}
  ${weighBanner()}
