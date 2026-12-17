@@ -2,10 +2,17 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ninja Turtle Project</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' aria-hidden='true'><g fill='%23c5ec3a'><circle cx='32' cy='9' r='6'/><ellipse cx='13' cy='20' rx='5' ry='4'/><ellipse cx='51' cy='20' rx='5' ry='4'/><ellipse cx='13' cy='49' rx='5' ry='4'/><ellipse cx='51' cy='49' rx='5' ry='4'/><path d='M29 56h6l-3 6z'/></g><ellipse cx='32' cy='34' rx='20' ry='23' fill='%230b3d25' stroke='%23c5ec3a' stroke-width='3'/><g fill='none' stroke='%23c5ec3a' stroke-width='2.2' stroke-linejoin='round'><path d='M32 26l6.9 4v8L32 42l-6.9-4v-8z'/><path d='M32 26V12M38.9 30l11-6.4M38.9 38l11 6.4M32 42v15M25.1 38l-11 6.4M25.1 30l-11-6.4'/></g></svg>">
 <meta name="claude:search" content="Ninja Turtle Project: web app personale per allenarsi in palestra con una scheda su tre giorni. Per ogni esercizio si segnano ripetizioni e peso di ogni serie, parte un timer di recupero e lo storico mostra i progressi nel tempo con grafici. Ogni esercizio ha una figura animata con istruzioni su posizione ed errori da evitare. Una sezione separata registra peso corporeo e misure, con un promemoria ogni due settimane. Simile a un diario di allenamento o workout tracker.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Ninja Turtle">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#13693f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +33,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 input,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:80px}
 label{font-size:14px;color:var(--mut);display:grid;gap:4px}
-.top{background:var(--blue);color:#fff;padding:22px 16px 26px}
+.top{background:var(--blue);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 16px 26px}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 .top .wrap{padding:0}
 .top p{margin:6px 0 0;opacity:.85}
